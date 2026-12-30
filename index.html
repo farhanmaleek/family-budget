@@ -1,4 +1,43 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Family Budget • Family Budget</title><style>*{box-sizing:border-box}body{background:#0b1220;color:#f8fafc;font:16px system-ui;margin:0}main{max-width:680px;margin:auto;padding:22px 16px}h1{margin:8px 0}h2{font-size:20px}small,p{color:#a5b4c8}.panel,details{background:#1e293b;border:1px solid #334155;border-radius:18px;padding:16px;margin:12px 0}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.big{font-size:34px;font-weight:750}.green{color:#34d399}.bar{display:flex;height:12px;border-radius:20px;overflow:hidden;background:#334155;margin:12px 0}.donut{width:220px;height:220px;border-radius:50%;margin:20px auto;display:grid;place-items:center}.hole{width:174px;height:174px;border-radius:50%;background:#0b1220;display:grid;place-content:center;text-align:center}.hole b{font-size:26px}summary{cursor:pointer;font-weight:650}summary b{float:right}input,button{max-width:100%;font:inherit;color:inherit;background:#0f172a;border:1px solid #475569;border-radius:8px;padding:9px;min-width:0}input[type=number]{width:110px;text-align:right}input[type=text]{width:100%}input[type=range]{width:100%;accent-color:#34d399}button{cursor:pointer;background:#334155}button.add{color:#34d399;margin-top:10px}button.del{color:#fda4af}.item{display:flex;gap:7px;margin-top:10px;align-items:center}.item input[type=text]{flex:1}.toolbar{display:flex;flex-wrap:wrap;gap:8px}footer{text-align:center;color:#94a3b8;margin:24px 0;font-size:13px}@media print{button,.toolbar,input[type=range]{display:none}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}details{break-inside:avoid}input{border:0;padding:0}}#login{display:grid;gap:10px}#login[hidden]{display:none}#login button{background:#047857}#msg{color:#6ee7b7}#logout{float:right}@media print{main>section:first-child{display:none}}</style><main><section class="panel"><h2>Shared family budget</h2><form id="login"><input required autocomplete="username" type="email" placeholder="Email" id="email"><input required autocomplete="current-password" type="password" placeholder="Password" id="pass"><button>Sign in</button></form><button hidden id="logout">Sign out</button><p role="status" id="msg">Loading sign-in…</p><label hidden id="seed">Select your latest budget HTML copy to start sharing <input type="file" id="file" accept=".html"></label></section><div hidden id="app"><small>OUR MONEY PLAN</small><h1>Family Budget</h1><input aria-label="Budget month" type="month" title="Changes the label of this shared budget" id="month"><p>One shared budget. Changing the month updates its label only.</p><div class="toolbar"><button id="export">Backup JSON</button><button onclick="document.querySelectorAll('details').forEach(d=>d.open=true);window.print()">Print / PDF</button><button id="reset">Restore first import</button></div><p><small id="status"></small></p><section class="panel"><small>COMBINED TAKE-HOME INCOME</small><div class="big" id="income"></div><div id="salary"></div></section><div id="salaryGroups"></div><h2>Where does our money go?</h2><div class="donut" id="donut"><div class="hole"><small>TOTAL OUTFLOW</small><b id="outflow"></b><small id="ratio"></small></div></div><div id="expenseGroups"></div><section class="panel row"><span>Remaining balance</span><b class="big green" id="balance"></b></section><h2>Building our future together</h2><section class="panel"><div class="row"><span>Investments</span><b id="invest"></b></div><div class="row"><span>Retirement contributions</span><b id="pf"></b></div><p>Potential monthly wealth accumulation</p><div class="big green" id="wealth"></div><small id="annual"></small></section><section class="panel"><h2>Plan our remaining money</h2><div class="row"><span>Additional cash savings</span><b id="savingLabel"></b></div><input type="range" id="saving" min="0" step="1"><div class="row"><span>Invested + saved incl. PF</span><b class="green" id="saved"></b></div><div class="row"><span>Available cash</span><b id="cash"></b></div></section><footer>Earn together. Plan together. Grow together.</footer></div></main><script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore-compat.js"></script><script>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Family Budget • Family Budget</title><style>*{box-sizing:border-box}body{background:#0b1220;color:#f8fafc;font:16px system-ui;margin:0}main{max-width:680px;margin:auto;padding:22px 16px}h1{margin:8px 0}h2{font-size:20px}small,p{color:#a5b4c8}.panel,details{background:#1e293b;border:1px solid #334155;border-radius:18px;padding:16px;margin:12px 0}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.big{font-size:34px;font-weight:750}.green{color:#34d399}.bar{display:flex;height:12px;border-radius:20px;overflow:hidden;background:#334155;margin:12px 0}.donut{width:220px;height:220px;border-radius:50%;margin:20px auto;display:grid;place-items:center}.hole{width:174px;height:174px;border-radius:50%;background:#0b1220;display:grid;place-content:center;text-align:center}.hole b{font-size:26px}summary{cursor:pointer;font-weight:650}summary b{float:right}input,button{max-width:100%;font:inherit;color:inherit;background:#0f172a;border:1px solid #475569;border-radius:8px;padding:9px;min-width:0}input[type=number]{width:110px;text-align:right}input[type=text]{width:100%}input[type=range]{width:100%;accent-color:#34d399}button{cursor:pointer;background:#334155}button.add{color:#34d399;margin-top:10px}button.del{color:#fda4af}.item{display:flex;gap:7px;margin-top:10px;align-items:center}.item input[type=text]{flex:1}.toolbar{display:flex;flex-wrap:wrap;gap:8px}footer{text-align:center;color:#94a3b8;margin:24px 0;font-size:13px}@media print{button,.toolbar,input[type=range]{display:none}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}details{break-inside:avoid}input{border:0;padding:0}}#login{display:grid;gap:10px}#login[hidden]{display:none}#login button{background:#047857}#msg{color:#6ee7b7}#logout{float:right}@media print{main>section:first-child{display:none}}
+:root{color-scheme:light}
+body{background:linear-gradient(150deg,#e6f6f3,transparent 520px),#f4f7fb;color:#172e47;margin:0}
+main{max-width:740px;padding:20px 16px 44px}
+.panel,details{background:white;border-color:#dbe5ec;box-shadow:0 3px 10px #24476308;border-radius:15px}
+main>section:first-child{background:#ffffffbd;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 24px}
+main>section:first-child h2{font-size:16px;margin:0}
+#login{width:100%}#logout{margin-left:auto;order:3}
+#msg{color:#006956;margin:0;font-size:14px}
+p,small,footer{color:#506680}small{font-weight:700;letter-spacing:.075em}
+h1{font-size:clamp(29px,5vw,39px);letter-spacing:-.035em}
+h2{margin-top:28px;letter-spacing:-.02em}
+button,input{background:#fff;border-color:#cbd9e2;color:#193953}
+button{background:#f3f8fc;font-size:14px;font-weight:600}
+button:hover,summary:hover{color:#00675e}
+:focus-visible{outline:3px solid #15827e;outline-offset:2px}
+button.add,.green{color:#006e60}button.del{color:#ad3046;background:#fff5f6}
+#export,#login button{background:#007268;color:white;border-color:#007268}
+#status:empty{display:none}
+
+#app>section:first-of-type{background:linear-gradient(115deg,#cdf3e9,#e2effe);border-color:#bfdfdf;padding:22px}
+#income{font-size:clamp(34px,6vw,45px);letter-spacing:-.035em;color:#064e49;margin:5px 0}
+#salary{font-size:14px;color:#32546a}
+summary{color:#213d55!important;display:flex;align-items:center;gap:8px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:before{content:'›';color:var(--accent,#09766c);font-size:22px;line-height:1}
+details[open]>summary:before{transform:rotate(90deg)}
+summary b{margin-left:auto;font-variant-numeric:tabular-nums}
+details[open] summary{border-bottom:1px solid #e4ebf2;padding-bottom:12px}
+.hole{background:white}.donut{box-shadow:0 5px 18px #173d5412}
+.row{flex-wrap:wrap}.item input[type=number]{width:96px}
+input[type=range]{width:100%;box-sizing:border-box;accent-color:#08786e}
+@media(max-width:500px){main{padding:12px}details,.panel{padding:13px}summary{font-size:15px}.item input{padding:8px 5px}#logout{margin-left:0}.big{font-size:28px}}
+@media print{body{background:white}button,.toolbar{display:none!important}}
+#ledger{border-top:4px solid #b56519}#ledger h2{margin:0}#ledger article{border-top:1px solid #dbe5ec;padding:14px 0;overflow-wrap:anywhere}#ledger p{font-size:14px;margin:8px 0}.metrics{display:flex;gap:14px;flex-wrap:wrap;margin:16px 0}.metrics b{display:block;font-size:19px;color:#80430c}#entry{color:#172e47;border:none;border-radius:18px;width:min(360px,82vw);padding:20px}#entry::backdrop{background:#142e4766}#entry input{box-sizing:border-box;width:100%;margin:5px 0 12px;text-align:left}#entry label{display:block}#lend,#commitCredit{background:#006e60;color:white}#entry h2{margin-top:0}#ledger article .row{margin:8px 0}</style><main><section class="panel"><h2>Shared family budget</h2><form id="login"><input required autocomplete="username" type="email" placeholder="Email" id="email"><input required autocomplete="current-password" type="password" placeholder="Password" id="pass"><button>Sign in</button></form><button hidden id="logout">Sign out</button><p role="status" id="msg">Loading sign-in…</p><label hidden id="seed">Select your latest budget HTML copy to start sharing <input type="file" id="file" accept=".html"></label></section><div hidden id="app"><small>OUR MONEY PLAN</small><h1>Family Budget</h1><input aria-label="Budget month" type="month" title="Select the month for credit cash flow" id="month"><p>Credit transactions follow the selected month. Other budget entries stay the same.</p><div class="toolbar"><button id="export">Backup JSON</button><button onclick="document.querySelectorAll('details').forEach(d=>d.open=true);window.print()">Print / PDF</button><button id="reset">Restore first import</button></div><p><small id="status"></small></p><section class="panel"><small>COMBINED TAKE-HOME INCOME</small><div class="big" id="income"></div><div id="salary"></div></section><div id="salaryGroups"></div><h2>Where does our money go?</h2><div class="donut" id="donut"><div class="hole"><small>TOTAL OUTFLOW</small><b id="outflow"></b><small id="ratio"></small></div></div><div id="expenseGroups"></div>
+<section class="panel" id="ledger"><div class="row"><h2>Credit · Friends &amp; family</h2><button id="lend">+ Money lent</button></div>
+<p>All dates · Outstanding money is excluded from savings.</p>
+<div class="metrics"><span>Lent<b id="lent"></b></span><span>Received<b id="received"></b></span><span>Outstanding<b id="owed"></b></span></div>
+<p id="movement"></p><div id="loans"></div></section>
+<dialog id="entry"><form id="creditForm"><h2 id="entryTitle"></h2><label id="personLabel">Name<input id="person" required maxlength="80"></label><label>Date<input type="date" id="when" required></label><label>Amount (₹)<input type="number" min="0.01" step="0.01" required id="rupees"></label><label>Note (optional)<input id="memo" maxlength="160"></label><div class="row"><button type="button" id="cancelCredit">Cancel</button><button id="commitCredit">Save</button></div></form></dialog><section class="panel row"><span>Remaining balance</span><b class="big green" id="balance"></b></section><h2>Building our future together</h2><section class="panel"><div class="row"><span>Investments</span><b id="invest"></b></div><div class="row"><span>Retirement contributions</span><b id="pf"></b></div><p>Potential monthly wealth accumulation</p><div class="big green" id="wealth"></div><small id="annual"></small></section><section class="panel"><h2>Plan our remaining money</h2><div class="row"><span>Additional cash savings</span><b id="savingLabel"></b></div><input type="range" id="saving" min="0" step="1"><div class="row"><span>Invested + saved incl. PF</span><b class="green" id="saved"></b></div><div class="row"><span>Available cash</span><b id="cash"></b></div></section><footer>Earn together. Plan together. Grow together.</footer></div></main><script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore-compat.js"></script><script>
 const firebaseConfig = {
   apiKey: "AIzaSyBqwGwjzKNl1uMn_zNvGlLXEw-8byd7aos",
   authDomain: "family-budget-8b7c2.firebaseapp.com",
@@ -9,9 +48,88 @@ const firebaseConfig = {
 };
 
 </script><script>
-const $=id=>document.getElementById(id), fmt=n=>'₹'+n.toLocaleString('en-IN',{maximumFractionDigits:2});let initial,state;const sum=g=>g.items.reduce((a,b)=>a+b[1],0), total=k=>state.groups.filter(g=>g.kind===k).reduce((a,g)=>a+sum(g),0);function update(){let income=total('income')-total('pf')-total('tax'),invest=total('investment'),out=total('expense')+invest,pf=total('pf')+total('employer'),bal=income-out;state.saving=Math.min(Math.max(0,bal),Math.max(0,state.saving));for(let [id,n] of Object.entries({income,outflow:out,balance:bal,invest,pf,wealth:invest+pf+Math.max(0,bal),savingLabel:state.saving,saved:invest+pf+state.saving,cash:bal-state.saving}))$(id).textContent=fmt(n);$('annual').textContent=fmt((invest+pf+Math.max(0,bal))*12)+' annualised potential (same budget for 12 months)';$('ratio').textContent=income>0?(out/income*100).toFixed(1)+'% of income':'No positive income';$('saving').max=Math.max(0,bal);$('saving').value=state.saving;let den=Math.max(out,income,1),pos=0,parts=[];state.groups.forEach((g,i)=>{let el=$('sum'+i);if(el)el.textContent=fmt(sum(g));if(g.color&&sum(g)>0){let end=pos+sum(g)/den*100;parts.push(`${g.color} ${pos}% ${end}%`);pos=end}});parts.push(`#64748b ${Math.min(pos,100)}% 100%`);$('donut').style.background=`conic-gradient(${parts.join(',')})`;$('salary').textContent='Gross '+fmt(total('income'))+' · Deductions '+fmt(total('pf')+total('tax'));persist()}
-function render(){let opened=new Set([...document.querySelectorAll('details[open]')].map(d=>d.dataset.index));$('month').value=state.month;for(let id of ['salaryGroups','expenseGroups'])$(id).replaceChildren();state.groups.forEach((g,i)=>{let d=document.createElement('details');d.dataset.index=i;d.open=opened.has(String(i))||g.kind==='investment';let s=document.createElement('summary');s.textContent=g.name+' ';if(g.color)s.style.color=g.color;let b=document.createElement('b');b.id='sum'+i;s.append(b);d.append(s);g.items.forEach((item,j)=>{let row=document.createElement('div');row.className='item';let name=document.createElement('input');name.type='text';name.value=item[0];name.setAttribute('aria-label','Item name');name.oninput=()=>{item[0]=name.value;persist()};let amount=document.createElement('input');amount.type='number';amount.min=0;amount.step='0.01';amount.value=item[1];amount.setAttribute('aria-label','Amount in rupees');amount.oninput=()=>{item[1]=Math.max(0,Number(amount.value)||0);update()};let del=document.createElement('button');del.className='del';del.textContent='×';del.setAttribute('aria-label','Remove '+item[0]);del.onclick=()=>{g.items.splice(j,1);render()};row.append(name,amount,del);d.append(row)});let add=document.createElement('button');add.className='add';add.textContent='+ Add item';add.onclick=()=>{g.items.push(['New item',0]);d.open=true;render()};d.append(add);$(g.color?'expenseGroups':'salaryGroups').append(d)});update()}
-$('month').onchange=()=>{state.month=$('month').value;persist()};$('saving').oninput=()=>{state.saving=Number($('saving').value);update()};$('reset').onclick=()=>{if(confirm('Restore the first imported budget for both users?')){state=structuredClone(initial);render()}};
+const $=id=>document.getElementById(id), fmt=n=>'₹'+n.toLocaleString('en-IN',{maximumFractionDigits:2});let initial,state;const sum=g=>g.items.reduce((a,b)=>a+b[1],0), total=k=>state.groups.filter(g=>g.kind===k).reduce((a,g)=>a+sum(g),0);function creditTotals(){
+ let lent=0,received=0,sent=0,back=0;
+ for(const l of state.credits||[]){
+  lent+=l.amount;if(l.date.slice(0,7)===state.month)sent+=l.amount;
+  for(const r of l.payments){received+=r.amount;if(r.date.slice(0,7)===state.month)back+=r.amount}
+ }
+ $('lent').textContent=fmt(lent/100);$('received').textContent=fmt(received/100);$('owed').textContent=fmt((lent-received)/100);
+ $('movement').textContent=state.month+' · Lent '+fmt(sent/100)+' · Received '+fmt(back/100);
+ return [sent/100,back/100]
+}
+const paid=l=>l.payments.reduce((n,r)=>n+r.amount,0);
+function drawCredit(){
+ const box=$('loans');box.replaceChildren();
+ function add(parent,tag,text,action){
+  const el=document.createElement(tag);el.textContent=text;if(action)el.onclick=action;parent.append(el);return el
+ }
+ for(const l of [...(state.credits||[])].sort((a,b)=>Number(a.amount===paid(a))-Number(b.amount===paid(b))||b.date.localeCompare(a.date))){
+  const card=add(box,'article',''),head=add(card,'div','');head.className='row';
+  add(head,'strong',l.person);const due=l.amount-paid(l);
+  add(head,'b',due?fmt(due/100)+' due':'Repaid');
+  add(card,'p',l.date+' · Lent '+fmt(l.amount/100)+' · Received '+fmt(paid(l)/100)+(l.memo?' · '+l.memo:''));
+  for(const r of l.payments){
+   const row=add(card,'div','');row.className='row';
+   add(row,'small',r.date+' · +'+fmt(r.amount/100)+(r.memo?' · '+r.memo:''));
+   add(row,'button','Edit repayment',()=>editCredit(l,r));add(row,'button','Remove',()=>{if(confirm('Remove this repayment?')){l.payments.splice(l.payments.indexOf(r),1);render()}})
+  }
+  const actions=add(card,'div','');actions.className='toolbar';
+  if(due)add(actions,'button','+ Repayment',()=>editCredit(l,null));
+  add(actions,'button','Edit loan',()=>editCredit(l));
+  if(!l.payments.length)add(actions,'button','Remove',()=>{if(confirm('Remove this loan from both accounts?')){state.credits.splice(state.credits.indexOf(l),1);render()}})
+ }
+}
+$('lend').onclick=()=>editCredit();
+$('cancelCredit').onclick=()=>$('entry').close();
+function editCredit(l,r){
+ const repayment=r!==undefined,old=repayment?r:l,version=rev;
+ if(busy||dirty){alert('Wait for the shared budget to sync first.');return}
+ $('entryTitle').textContent=(old?'Edit ':'Add ')+(repayment?'repayment · '+l.person:'money lent');
+ $('personLabel').hidden=repayment;$('personLabel').style.display=repayment?'none':'block';$('person').disabled=repayment;
+ $('person').value=l?.person||'';
+ const now=new Date(),today=new Date(now-now.getTimezoneOffset()*60000).toISOString().slice(0,10);
+ $('when').min=repayment?l.date:'';
+ $('when').max=!repayment&&l?.payments.length?l.payments.map(x=>x.date).sort()[0]:'';
+ $('when').value=old?.date|| (repayment&&today<l.date?l.date:today);
+ $('rupees').value=old?old.amount/100:'';
+ $('rupees').min=repayment?0.01:Math.max(.01,l?paid(l)/100:0);
+ $('rupees').max=repayment?(l.amount-paid(l)+(r?.amount||0))/100:'';
+ $('memo').value=old?.memo||'';
+ $('creditForm').onsubmit=e=>{
+  e.preventDefault();
+  if(version!==rev||blocked){alert('Budget changed. Cancel and reopen this entry.');return}
+  const data={amount:Math.round(Number($('rupees').value)*100),date:$('when').value,memo:$('memo').value.trim()};
+  if(!repayment){data.person=$('person').value.trim();if(!data.person){alert('Enter a name.');return}}
+  if(old)Object.assign(old,data);else if(repayment)l.payments.push(data);else(state.credits??=[]).push({...data,payments:[]});
+  $('entry').close();render()
+ };
+ $('entry').showModal()
+}
+function update(){const [sent,back]=creditTotals();let income=total('income')-total('pf')-total('tax'),invest=total('investment'),out=total('expense')+invest+sent,pf=total('pf')+total('employer'),bal=income+back-out;state.saving=Math.min(Math.max(0,bal),Math.max(0,state.saving));for(let [id,n] of Object.entries({income,outflow:out,balance:bal,invest,pf,wealth:invest+pf+Math.max(0,bal),savingLabel:state.saving,saved:invest+pf+state.saving,cash:bal-state.saving}))$(id).textContent=fmt(n);$('annual').textContent=fmt((invest+pf+Math.max(0,bal))*12)+' annualised potential (same budget for 12 months)';$('ratio').textContent=income>0?(out/income*100).toFixed(1)+'% of income':'No positive income';$('saving').max=Math.max(0,bal);$('saving').value=state.saving;if($('pfCombined'))$('pfCombined').textContent=fmt(pf);let den=Math.max(out,income+back,1),pos=0,parts=[];state.groups.forEach((g,i)=>{let el=$('sum'+i);if(el)el.textContent=fmt(sum(g));if(g.color&&sum(g)>0){let end=pos+sum(g)/den*100;parts.push(`${g.color} ${pos}% ${end}%`);pos=end}});if(sent){parts.push(`#b56519 ${pos}% ${pos+100*sent/den}%`);pos+=100*sent/den}parts.push(`#64748b ${Math.min(pos,100)}% 100%`);$('donut').style.background=`conic-gradient(${parts.join(',')})`;$('salary').textContent='Gross '+fmt(total('income'))+' · Deductions '+fmt(total('pf')+total('tax'));persist()}
+function render(){drawCredit();let opened=new Set([...document.querySelectorAll('details[open]')].map(d=>d.dataset.index));$('month').value=state.month;for(let id of ['salaryGroups','expenseGroups'])$(id).replaceChildren();state.groups.forEach((g,i)=>{const combined=['pf','employer'].includes(g.kind);
+let d=combined && $('pfBlock');
+if(!d){
+ d=document.createElement('details');
+ if(combined)d.id='pfBlock';
+ d.dataset.index=i;
+ d.open=opened.has(String(i))||g.kind==='investment';
+ const heading=document.createElement('summary');
+ heading.textContent=combined?'Provident Fund (PF)':g.name;
+ if(g.color)d.style.setProperty('--accent',g.color);
+ const badge=document.createElement('b');
+ badge.id=combined?'pfCombined':'sum'+i;
+ heading.append(badge);d.append(heading);
+ $(g.color?'expenseGroups':'salaryGroups').append(d);
+}
+const role=g.kind==='pf'?'Employee':'Employer';
+if(combined){
+ const label=document.createElement('p');
+ label.textContent=role+(g.kind==='pf'?' · deducted from salary':' · added to retirement savings');
+ d.append(label);
+}
+g.items.forEach((item,j)=>{let row=document.createElement('div');row.className='item';let name=document.createElement('input');name.type='text';name.value=item[0];name.setAttribute('aria-label','Item name');name.oninput=()=>{item[0]=name.value;persist()};let amount=document.createElement('input');amount.type='number';amount.min=0;amount.step='0.01';amount.value=item[1];amount.setAttribute('aria-label','Amount in rupees');amount.oninput=()=>{item[1]=Math.max(0,Number(amount.value)||0);update()};let del=document.createElement('button');del.className='del';del.textContent='×';del.setAttribute('aria-label','Remove '+item[0]);del.onclick=()=>{g.items.splice(j,1);render()};row.append(name,amount,del);d.append(row)});let add=document.createElement('button');add.className='add';add.textContent=combined?'+ Add '+role.toLowerCase()+' PF':'+ Add item';add.onclick=()=>{g.items.push(['New item',0]);d.open=true;render()};d.append(add)});update()}
+$('month').onchange=()=>{state.month=$('month').value||state.month;$('month').value=state.month;update()};$('saving').oninput=()=>{state.saving=Number($('saving').value);update()};$('reset').onclick=()=>{if(confirm('Restore the first imported budget for both users?')){state={...structuredClone(initial),credits:state.credits||[]};render()}};
 const say=t=>$('msg').textContent=t;
 let ref,rev=0,busy=false,timer,dirty=false,blocked=false;
 function show(data){
